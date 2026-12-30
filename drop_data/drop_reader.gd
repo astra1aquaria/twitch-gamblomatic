@@ -17,8 +17,12 @@ func _load_data() -> void:
 
 @onready var rootPool: DropTableResource = DropTableResource.new()
 
+func _read_file_header(_fa: FileAccess, _ownerTable: DropTableResource):
+	pass # no header atm, just in case!
+
 func _load_root() -> void:
 	var fa := FileAccess.open(ROOT_FILE_PATH, FileAccess.READ)
+	_read_file_header(fa, rootPool)
 	#while not fa.eof_reached():
 	#	pass
 
