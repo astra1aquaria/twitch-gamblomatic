@@ -89,6 +89,7 @@ func subscribe() -> void:
 
 func _on_event_received(type: StringName, data: Dictionary) -> void:
 	if type != TwitchEventsubDefinition.CHANNEL_CHAT_MESSAGE.value: return
+	print(data)
 	var message: TwitchChatMessage = TwitchChatMessage.from_json(data)
 	if message.broadcaster_user_id == broadcaster_user.id:
 		message_received.emit(message)
