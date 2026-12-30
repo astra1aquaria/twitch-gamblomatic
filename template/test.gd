@@ -30,6 +30,7 @@ func get_self_info():
 		printerr("Could not get user info")
 		return
 	print("Authenticated as: %s (ID: %s)" % [user.display_name, user.id])
+	TwitchService.chat("Bot now online!")
 
 var users: Array[String] = []
 
