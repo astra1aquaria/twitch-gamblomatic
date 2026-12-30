@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="DropTableResource" format=3 uid="uid://d1rg0gxqypamn"]
+
+[ext_resource type="Script" uid="uid://c7bh6qcs48kyi" path="res://drop_data/weighted_drop.gd" id="1_t0hyg"]
+[ext_resource type="Script" uid="uid://dvivpl5m7eo5" path="res://drop_data/drop_terminus.gd" id="2_3q1df"]
+[ext_resource type="Script" uid="uid://bco7cuhovki3n" path="res://drop_data/drop_table.gd" id="2_t0hyg"]
+
+[sub_resource type="Resource" id="Resource_dow0i"]
+script = ExtResource("2_3q1df")
+formattedName = "The Sad Onion"
+description = "Tears Up"
+name = "standard"
+metadata/_custom_type_script = "uid://dvivpl5m7eo5"
+
+[sub_resource type="Resource" id="Resource_adrpi"]
+script = ExtResource("1_t0hyg")
+weight = 9
+value = SubResource("Resource_dow0i")
+metadata/_custom_type_script = "uid://c7bh6qcs48kyi"
+
+[sub_resource type="Resource" id="Resource_7eha4"]
+script = ExtResource("2_3q1df")
+formattedName = "The Sad Onion (Flash)"
+description = "Tears Up"
+rarity = 1
+name = "flash"
+metadata/_custom_type_script = "uid://dvivpl5m7eo5"
+
+[sub_resource type="Resource" id="Resource_6xica"]
+script = ExtResource("1_t0hyg")
+weight = 1
+value = SubResource("Resource_7eha4")
+metadata/_custom_type_script = "uid://c7bh6qcs48kyi"
+
+[sub_resource type="Resource" id="Resource_hj38g"]
+script = ExtResource("2_t0hyg")
+pools = Array[ExtResource("1_t0hyg")]([SubResource("Resource_adrpi"), SubResource("Resource_6xica")])
+metadata/_custom_type_script = "uid://bco7cuhovki3n"
+
+[sub_resource type="Resource" id="Resource_3q1df"]
+script = ExtResource("1_t0hyg")
+weight = 2
+value = SubResource("Resource_hj38g")
+metadata/_custom_type_script = "uid://c7bh6qcs48kyi"
+
+[sub_resource type="Resource" id="Resource_7adoy"]
+script = ExtResource("1_t0hyg")
+metadata/_custom_type_script = "uid://c7bh6qcs48kyi"
+
+[sub_resource type="Resource" id="Resource_th7m8"]
+script = ExtResource("1_t0hyg")
+metadata/_custom_type_script = "uid://c7bh6qcs48kyi"
+
+[resource]
+script = ExtResource("2_t0hyg")
+pools = Array[ExtResource("1_t0hyg")]([SubResource("Resource_3q1df"), SubResource("Resource_7adoy"), SubResource("Resource_th7m8")])
+name = "items"
+metadata/_custom_type_script = "uid://bco7cuhovki3n"

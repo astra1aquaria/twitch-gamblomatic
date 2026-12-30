@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="DropTableResource" format=3 uid="uid://boylj0u60wvls"]
+
+[ext_resource type="Script" uid="uid://c7bh6qcs48kyi" path="res://drop_data/weighted_drop.gd" id="1_8meu0"]
+[ext_resource type="Resource" uid="uid://d1rg0gxqypamn" path="res://drop_data/items_pool.tres" id="2_igvhu"]
+[ext_resource type="Script" uid="uid://bco7cuhovki3n" path="res://drop_data/drop_table.gd" id="2_q70bi"]
+
+[sub_resource type="Resource" id="Resource_igvhu"]
+script = ExtResource("1_8meu0")
+weight = 10
+value = ExtResource("2_igvhu")
+metadata/_custom_type_script = "uid://c7bh6qcs48kyi"
+
+[resource]
+script = ExtResource("2_q70bi")
+pools = Array[ExtResource("1_8meu0")]([SubResource("Resource_igvhu")])
+name = "root"
+metadata/_custom_type_script = "uid://bco7cuhovki3n"
