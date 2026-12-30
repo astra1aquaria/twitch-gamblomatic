@@ -5,10 +5,10 @@ extends RefCounted
 
 const EDITOR_OAUTH_TOKEN: String = "res://addons/twitcher/editor_oauth_token.tres"
 const EDITOR_OAUTH_SETTING: String = "res://addons/twitcher/editor_oauth_setting.tres"
-const GAME_OAUTH_TOKEN: String = "res://auth/twitch_oauth_token.tres"
-const GAME_OAUTH_SETTING: String = "res://auth/twitch_oauth_setting.tres"
+const GAME_OAUTH_TOKEN: String = "res://twitch_oauth_token.tres"
+const GAME_OAUTH_SETTING: String = "res://twitch_oauth_setting.tres"
 const TWITCH_DEFAULT_SCOPE: String = "res://addons/twitcher/auth/preset_overlay_scopes.tres"
-const TWITCH_DEFAULT_USER: String = "res://auth/twitch_default_user.tres"
+const TWITCH_DEFAULT_USER: String = "res://twitch_default_user.tres"
 
 const PRESET_GAME: StringName = &"Game"
 const PRESET_OVERLAY: StringName = &"Overlay"
