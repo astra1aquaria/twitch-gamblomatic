@@ -30,13 +30,16 @@ func get_self_info():
 		printerr("Could not get user info")
 		return
 	print("Authenticated as: %s (ID: %s)" % [user.display_name, user.id])
-	TwitchService.chat("Bot now online!")
+	send_prefixed_message("Bot online!")
 
 var users: Array[String] = []
 
 var commands: Dictionary[String, Callable] = {
 	"!me": _me_command
 }
+
+func send_prefixed_message(message: String) -> void:
+	TwitchService.chat("[GAMBLOMATIC]: %s" % message)
 
 func _on_twitch_eventsub_event(type: StringName, data: Dictionary) -> void:
 	if type != "channel.chat.message":
@@ -52,4 +55,4 @@ func _on_twitch_eventsub_event(type: StringName, data: Dictionary) -> void:
 		_add_user_pfp(username)
 func _me_command(commandText: String, username: String):
 	var suffix := " ".join(commandText.split(' ').slice(1))
-	TwitchService.chat("*%s %s.*" % [username, suffix])
+	send_prefixed_message("*%s %s.*" % [username, suffix])
