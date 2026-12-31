@@ -39,7 +39,7 @@ var commands: Dictionary[String, Callable] = {
 }
 
 func send_prefixed_message(message: String) -> void:
-	TwitchService.chat("[GAMBLOMATIC]: %s" % message)
+	pass #TwitchService.chat("[GAMBLOMATIC]: %s" % message)
 
 func _on_twitch_eventsub_event(type: StringName, data: Dictionary) -> void:
 	if type != "channel.chat.message":
